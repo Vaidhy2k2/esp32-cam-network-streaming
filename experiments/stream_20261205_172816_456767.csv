@@ -1,0 +1,11 @@
+elapsed_s,event,window_s,frames,jpeg_bytes,received_fps,avg_jpeg_kib,jpeg_payload_mbps,interruptions,detail
+2.427,sample,2.331,11,34297,4.720,3.045,0.117725,0,
+5.090,sample,2.663,3,9352,1.126,3.044,0.028092,0,
+11.245,interruption,,,,,,,1,timed out
+21.758,interruption,,,,,,,2,timed out
+33.647,interruption,,,,,,,3,timed out
+40.659,interruption,,,,,,,4,<urlopen error timed out>
+47.670,interruption,,,,,,,5,<urlopen error timed out>
+56.460,interruption,,,,,,,6,timed out
+63.473,interruption,,,,,,,7,<urlopen error timed out>
+71.660,sample,2.558,6,18797,2.345,3.059,0.058783,7,

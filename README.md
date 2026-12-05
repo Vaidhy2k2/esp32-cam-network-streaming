@@ -113,20 +113,58 @@ Moving the ESP32-CAM closer to the Wi-Fi router improved stream delivery.
 
 This experiment highlighted the importance of network conditions alongside camera configuration and frame processing in embedded video streaming systems.
 
+## MJPEG Stream Analyzer
+
+The Python analyzer connects directly to the ESP32-CAM's HTTP MJPEG stream. It reads each JPEG using the multipart `Content-Length` header and displays it in OpenCV. The preview shows received FPS, average JPEG size, JPEG payload bitrate, and the cumulative interruption count. The analyzer logs measurements and timeouts to a timestamped CSV and reconnects automatically after a connection failure.
+
+### Run on Windows
+
+From the repository root, run the following in Command Prompt. Replace `CAMERA_IP` with the address of your ESP32-CAM.
+
+```cmd
+py -V:3.13 -m pip install --only-binary=:all: opencv-python
+py -V:3.13 tools\stream_analyzer.py http://CAMERA_IP:81/stream
+```
+
+Add `--no-display` to collect measurements without decoding or rendering video. Each run saves its CSV in the current directory. Press **Q** in the preview or **Ctrl+C** in the terminal to stop.
+
+### How the measurements work
+
+The analyzer counts complete JPEGs and their compressed bytes over each measurement window. Received FPS is frames divided by elapsed time. JPEG payload bitrate is JPEG bytes multiplied by eight and divided by elapsed time. It excludes HTTP, TCP, IP, and Wi-Fi overhead. Frame arrival gaps describe the timing observed by the receiver. End-to-end camera-to-display latency was outside the scope of these tests.
+
+The comparisons use complete measurement windows within seconds 10–70. Timeout events are counted separately over that interval.
+
+### Resolution
+
+Average JPEG size rose from **4.71 KiB at QVGA** to **12.68 KiB at VGA** and **17.75 KiB at SVGA** in these runs. JPEG quality was not confirmed across all three runs, so this is a descriptive comparison.
+
+![Resolution comparison](experiments/resolution-comparison.png)
+
+### JPEG compression
+
+At QVGA, quality setting `27` produced **3.20 KiB** JPEGs on average, about **9% smaller** than the **3.52 KiB** average at setting `20`. Setting `27` applies stronger compression.
+
+![JPEG compression comparison](experiments/compression-comparison.png)
+
+### Hotspot placement
+
+At QVGA and JPEG quality `27`, the near-hotspot run logged **2 timeouts** and the far-hotspot run logged **7**. The far run had no complete measurement windows within seconds 10–70, so its received FPS is unavailable for that interval. The analyzer resumed receiving frames after the interruption.
+
+![Hotspot placement comparison](experiments/network-performance.png)
+
+
 ## Limitations
 
 - Streaming performance depends on Wi-Fi link quality.
 - MJPEG uses independently compressed JPEG frames.
 - Frame rate depends on resolution, JPEG quality,
   processing time and available network bandwidth.
-- Quantitative latency and frame-rate measurements
-  have not yet been recorded.
+- End-to-end camera-to-display latency remains unmeasured.
 - Intended for local network testing, not secure
   public internet deployment.
 
 ## Future Improvements
 
-- Frame-rate and bandwidth measurements
 - Streaming latency analysis
 - Dynamic resolution and JPEG quality adjustment
 - Comparison with RTSP/RTP-based streaming

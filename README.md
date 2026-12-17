@@ -170,6 +170,10 @@ At QVGA and JPEG quality `27`, the near-hotspot run logged **2 timeouts** and th
 - Comparison with RTSP/RTP-based streaming
 - Exploration of adaptive streaming techniques
 
+## RTSP Demo
+
+[ESP32-CAM to VLC over RTSP](examples/rtsp-relay/README.md) shows how to convert the camera's HTTP MJPEG feed to H.264 and play it in VLC through MediaMTX.
+
 ## Source and Attribution
 
 This implementation is based on Espressif's official

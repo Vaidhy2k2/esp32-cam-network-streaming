@@ -50,3 +50,5 @@ VLC displayed the live 320 × 240 camera feed. During the recorded run,
 FFmpeg published 421 frames over 2 minutes 33 seconds, averaging about
 2.7 output frames per second. Earlier attempts had intermittent timeouts
 on the camera input.
+
+[Download the VLC playback recording (MP4)](https://github.com/Vaidhy2k2/esp32-cam-network-streaming/releases/tag/rtsp-demo)
